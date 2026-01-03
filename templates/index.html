@@ -3,16 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Image CSV Exporter</title>
+    <title>Image Campaign Studio</title>
     <style>
       :root {
-        --bg: #0f172a;
-        --card: #111c3a;
-        --card-light: #1e2a4a;
-        --accent: #38bdf8;
-        --accent-strong: #0ea5e9;
-        --text: #e2e8f0;
-        --muted: #94a3b8;
+        --primary: #7dd3c0;
+        --primary-strong: #4ba896;
+        --accent-purple: #d6c4f2;
+        --accent-purple-strong: #b08bdc;
+        --accent-pink: #fbcfe8;
+        --accent-pink-strong: #f28cb4;
+        --bg: #f5faf8;
+        --panel: #fef9fb;
+        --card: #ffffff;
+        --border: #dfece5;
+        --text: #1f2437;
+        --muted: #6b7285;
+        --shadow: 0 20px 55px rgba(125, 211, 192, 0.25);
       }
 
       * {
@@ -20,283 +26,302 @@
       }
 
       body {
-        min-height: 100vh;
         margin: 0;
-        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
         color: var(--text);
-        background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 60%),
-          linear-gradient(135deg, #020617, #0f172a 40%, #020617);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 3rem 1rem;
+        background: radial-gradient(circle at 12% 15%, rgba(251, 207, 232, 0.5), transparent 45%),
+          radial-gradient(circle at 80% -10%, rgba(214, 196, 242, 0.55), transparent 45%),
+          linear-gradient(135deg, #f7fcfa 10%, #fdf7fb 55%, #f6f0ff 100%);
+        padding: 2.5rem 1rem 4rem;
       }
 
       .shell {
-        width: min(1100px, 100%);
-        background: rgba(15, 23, 42, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 24px;
-        padding: 2.5rem;
-        box-shadow: 0 25px 80px rgba(2, 6, 23, 0.65);
-        backdrop-filter: blur(22px);
+        max-width: 1200px;
+        margin: 0 auto;
       }
 
-      header {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 2rem;
-      }
-
-      header h1 {
-        margin: 0;
-        font-size: clamp(1.8rem, 4vw, 2.6rem);
-        letter-spacing: -0.02em;
-      }
-
-      header p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 1rem;
-      }
-
-      .grid {
+      header.hero {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 1.5rem;
-      }
-
-      .card {
-        background: var(--card);
-        border-radius: 18px;
-        padding: 1.75rem;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      }
-
-      .card h2 {
-        margin-top: 0;
-        margin-bottom: 0.75rem;
-        font-size: 1.15rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .upload-drop {
-        border: 1.5px dashed rgba(148, 163, 184, 0.5);
-        border-radius: 16px;
-        padding: 1.5rem;
-        text-align: center;
-        background: var(--card-light);
-      }
-
-      .upload-drop input[type="file"] {
-        display: none;
-      }
-
-      .upload-label {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.8rem 1.4rem;
-        border-radius: 999px;
-        border: none;
-        cursor: pointer;
-        background: linear-gradient(120deg, var(--accent), var(--accent-strong));
-        color: #001220;
-        font-weight: 600;
-        font-size: 0.95rem;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .upload-label:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
-      }
-
-      .primary-btn,
-      .ghost-btn,
-      .danger-btn {
-        border: none;
-        border-radius: 12px;
-        padding: 0.85rem 1.3rem;
-        font-weight: 600;
-        cursor: pointer;
-        font-size: 0.95rem;
-        transition: all 0.2s ease;
-      }
-
-      .primary-btn {
-        background: linear-gradient(130deg, #22d3ee, #0ea5e9);
-        color: #041525;
-      }
-
-      .primary-btn:hover {
-        filter: brightness(1.1);
-      }
-
-      .danger-btn {
-        background: rgba(239, 68, 68, 0.15);
-        color: #fca5a5;
-      }
-
-      .danger-btn:hover {
-        background: rgba(239, 68, 68, 0.25);
-      }
-
-      .ghost-btn {
-        background: transparent;
-        color: var(--accent);
-        border: 1px solid rgba(56, 189, 248, 0.4);
-      }
-
-      .ghost-btn:hover {
-        background: rgba(56, 189, 248, 0.08);
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        border-radius: 14px;
+        padding: 2.5rem;
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        background: linear-gradient(120deg, rgba(125, 211, 192, 0.95), rgba(214, 196, 242, 0.95));
+        color: #092a24;
+        box-shadow: var(--shadow);
+        position: relative;
         overflow: hidden;
       }
 
-      thead {
-        background: rgba(15, 23, 42, 0.9);
+      header.hero::after {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: rgba(251, 207, 232, 0.6);
+        right: -80px;
+        top: -100px;
+        filter: blur(12px);
       }
 
-      th,
-      td {
-        padding: 0.9rem 1rem;
-        text-align: left;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      header.hero > * {
+        position: relative;
+        z-index: 2;
       }
 
-      tbody tr:hover {
-        background: rgba(148, 163, 184, 0.08);
+      header.hero h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 5vw, 3.1rem);
+        letter-spacing: -0.02em;
       }
 
-      tbody tr:last-child td {
-        border-bottom: none;
+      header.hero p {
+        margin: 0;
+        font-size: 1rem;
       }
 
-      .url-link {
-        color: var(--accent);
-        text-decoration: none;
+      header.hero ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      header.hero ul li {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
         font-weight: 600;
       }
 
-      .url-link:hover {
-        text-decoration: underline;
+      header.hero ul li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #ffffff;
       }
 
-      .actions {
-        margin-top: 1.25rem;
+      .upload-card {
+        background: linear-gradient(135deg, rgba(214, 196, 242, 0.25), rgba(251, 207, 232, 0.25));
+        border-radius: 26px;
+        padding: 2.2rem;
+        border: 1px solid rgba(214, 196, 242, 0.5);
+        box-shadow: 0 18px 50px rgba(214, 196, 242, 0.25);
+        margin: 2.5rem 0;
+      }
+
+      .upload-card form {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .fieldset {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      label {
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      input[type="text"] {
+        padding: 0.95rem 1.1rem;
+        border-radius: 14px;
+        border: 1px solid rgba(75, 168, 150, 0.3);
+        font-size: 1rem;
+        font-family: inherit;
+        background: #ffffff;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--primary-strong);
+        box-shadow: 0 0 0 4px rgba(125, 211, 192, 0.25);
+      }
+
+      input[type="file"] {
+        padding: 0.85rem;
+        border-radius: 14px;
+        border: 1px dashed rgba(240, 182, 214, 0.9);
+        background: rgba(251, 207, 232, 0.35);
+      }
+
+      .primary-btn {
+        width: fit-content;
+        border: none;
+        border-radius: 16px;
+        padding: 0.95rem 1.9rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #064637;
+        background: linear-gradient(120deg, var(--primary), var(--primary-strong));
+        box-shadow: 0 18px 35px rgba(75, 168, 150, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 25px 40px rgba(75, 168, 150, 0.4);
+      }
+
+      .campaign-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .campaign-card {
+        position: relative;
+        background: var(--card);
+        border-radius: 22px;
+        padding: 1.7rem;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(31, 36, 55, 0.08);
+      }
+
+      .campaign-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        opacity: 0.9;
+        z-index: 0;
+        background: linear-gradient(135deg, rgba(214, 196, 242, 0.6), rgba(251, 207, 232, 0.4));
+      }
+
+      .campaign-card:nth-child(2n)::before {
+        background: linear-gradient(135deg, rgba(125, 211, 192, 0.45), rgba(251, 207, 232, 0.45));
+      }
+
+      .campaign-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .campaign-card h3 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .campaign-card p {
+        margin: 0.2rem 0 0;
+        color: #1f2a37;
+        font-weight: 500;
+      }
+
+      .card-actions {
+        margin-top: 1.1rem;
         display: flex;
+        gap: 0.5rem;
         flex-wrap: wrap;
-        gap: 0.75rem;
-        align-items: center;
+      }
+
+      .ghost-btn,
+      .danger-btn {
+        border-radius: 14px;
+        padding: 0.55rem 1.1rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+
+      .ghost-btn {
+        background: rgba(214, 196, 242, 0.3);
+        color: var(--accent-purple-strong);
+        border-color: rgba(214, 196, 242, 0.4);
+      }
+
+      .ghost-btn:hover {
+        background: rgba(214, 196, 242, 0.45);
+      }
+
+      .danger-btn {
+        background: rgba(242, 140, 180, 0.2);
+        color: #a6244b;
+        border-color: rgba(242, 140, 180, 0.35);
+      }
+
+      .danger-btn:hover {
+        background: rgba(242, 140, 180, 0.3);
       }
 
       .empty-state {
+        margin-top: 2.5rem;
+        padding: 3rem 1rem;
         text-align: center;
-        padding: 2.5rem 1rem;
+        border-radius: 24px;
+        border: 2px dashed rgba(242, 140, 180, 0.5);
+        background: rgba(251, 207, 232, 0.35);
         color: var(--muted);
-        border: 1px dashed rgba(148, 163, 184, 0.4);
-        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(242, 140, 180, 0.15);
       }
 
-      @media (max-width: 640px) {
-        .shell {
-          padding: 1.8rem;
-        }
-
-        table {
-          font-size: 0.9rem;
-        }
+      form.inline {
+        display: inline;
       }
     </style>
   </head>
   <body>
     <div class="shell">
-      <header>
-        <h1>Image Manifest Studio</h1>
-        <p>
-          Upload any number of images, track their hosted URLs instantly, and export a clean CSV manifest with a single click.
-        </p>
+      <header class="hero">
+        <div>
+          <h1>Image Campaign Studio</h1>
+          <p>Upload a new batch of visuals, grab the CSV instantly, and revisit every campaign whenever edits are needed.</p>
+        </div>
+        <ul>
+          <li>Unlimited files per upload</li>
+          <li>Instant CSV manifest</li>
+          <li>Campaign history & cleanup</li>
+        </ul>
       </header>
 
-      <div class="grid">
-        <section class="card">
-          <h2>Upload images</h2>
-          <form action="/upload" method="post" enctype="multipart/form-data">
-            <div class="upload-drop">
-              <p>Drop your files here or</p>
-              <label class="upload-label">
-                <input type="file" name="files" multiple accept="image/*" required />
-                Choose files
-              </label>
-              <p style="margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem;">
-                Supports JPG, PNG, GIF, WebP, TIFF, BMP
-              </p>
-            </div>
-            <div style="margin-top: 1.25rem; text-align: right;">
-              <button class="primary-btn" type="submit">Upload images</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="card">
-          <h2>Export manifest</h2>
-          <p style="margin-bottom: 1.25rem; color: var(--muted);">
-            Generate a CSV containing every image name mapped to its absolute URL.
-          </p>
-          <a class="ghost-btn" href="/export" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
-            Download CSV ↧
-          </a>
-        </section>
-      </div>
-
-      <section class="card" style="margin-top: 2rem;">
-        <h2>Stored images</h2>
-        {% if entries %}
-        <form action="/delete" method="post">
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width: 70px;">Select</th>
-                  <th>Original name</th>
-                  <th>URL</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% for entry in entries %}
-                <tr>
-                  <td>
-                    <input type="checkbox" name="image_ids" value="{{ entry.id }}" />
-                  </td>
-                  <td>{{ entry.original_name }}</td>
-                  <td>
-                    <a class="url-link" href="/uploads/{{ entry.stored_name }}" target="_blank" rel="noopener">Open</a>
-                  </td>
-                </tr>
-                {% endfor %}
-              </tbody>
-            </table>
+      <section class="upload-card">
+        <h2 style="margin-top: 0; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-purple-strong);">
+          Upload a new campaign
+        </h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+          <div class="fieldset">
+            <label for="campaign_name">Campaign name (optional)</label>
+            <input type="text" id="campaign_name" name="campaign_name" placeholder="Spring lookbook, Neon drop, ..." />
           </div>
-          <div class="actions">
-            <button class="danger-btn" type="submit">Delete selected</button>
-            <a class="ghost-btn" href="/export" style="text-decoration: none;">Download CSV</a>
+          <div class="fieldset">
+            <label for="files">Select one or multiple images</label>
+            <input type="file" id="files" name="files" multiple accept="image/*" required />
           </div>
+          <button class="primary-btn" type="submit">Upload & download CSV</button>
         </form>
-        {% else %}
-        <div class="empty-state">No images uploaded yet — your gallery will appear here.</div>
-        {% endif %}
       </section>
+
+      {% if campaigns %}
+      <section class="campaign-grid">
+        {% for campaign in campaigns %}
+        <article class="campaign-card">
+          <h3>{{ campaign.name }}</h3>
+          <p>Created {{ campaign.created_at[:10] }} · {{ campaign["items"] | length }} files</p>
+          <div class="card-actions">
+            <a class="ghost-btn" href="/campaigns/{{ campaign.id }}">View campaign</a>
+            <a class="ghost-btn" href="/campaigns/{{ campaign.id }}/export">CSV</a>
+            <form class="inline" action="/campaigns/{{ campaign.id }}/delete" method="post" onsubmit="return confirm('Delete this campaign and all files?');">
+              <button class="danger-btn" type="submit">Delete</button>
+            </form>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% else %}
+      <div class="empty-state">No campaigns yet — upload your first batch to get started.</div>
+      {% endif %}
     </div>
   </body>
 </html>

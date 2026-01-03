@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ collection.name }} · Image Collection</title>
+    <style>
+      :root {
+        --bg: #f6faff;
+        --card: #ffffff;
+        --accent: #4c6ef5;
+        --accent-strong: #3b5bdb;
+        --border: #e0e7ff;
+        --text: #1e2554;
+        --muted: #59638b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at top, rgba(76, 110, 245, 0.12), transparent 55%), var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 2rem 1rem 3rem;
+      }
+
+      .shell {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+      }
+
+      .back-link {
+        text-decoration: none;
+        color: var(--accent-strong);
+        font-weight: 600;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 1.75rem;
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 50px rgba(30, 37, 84, 0.08);
+        margin-bottom: 1.75rem;
+      }
+
+      .upload-drop {
+        border: 1.5px dashed rgba(76, 110, 245, 0.4);
+        border-radius: 16px;
+        padding: 1.5rem;
+        background: rgba(76, 110, 245, 0.05);
+        text-align: center;
+      }
+
+      .upload-drop input[type="file"] {
+        display: none;
+      }
+
+      .upload-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.4rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        box-shadow: 0 12px 30px rgba(76, 110, 245, 0.35);
+      }
+
+      .primary-btn,
+      .danger-btn,
+      .ghost-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 0.85rem 1.4rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.95rem;
+      }
+
+      .primary-btn {
+        background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+        color: white;
+      }
+
+      .danger-btn {
+        background: rgba(247, 85, 85, 0.12);
+        color: #d61f3c;
+        border: 1px solid rgba(247, 85, 85, 0.3);
+      }
+
+      .ghost-btn {
+        background: transparent;
+        color: var(--accent-strong);
+        border: 1px solid rgba(76, 110, 245, 0.35);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 0.9rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(224, 231, 255, 0.8);
+      }
+
+      thead {
+        background: rgba(76, 110, 245, 0.08);
+      }
+
+      tbody tr:hover {
+        background: rgba(76, 110, 245, 0.05);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .actions-row {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2.5rem 1rem;
+        border: 1px dashed rgba(76, 110, 245, 0.3);
+        border-radius: 18px;
+        color: var(--muted);
+        background: rgba(76, 110, 245, 0.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <a class="back-link" href="/">← Collections</a>
+          <h1>{{ collection.name }}</h1>
+          <p style="margin: 0; color: var(--muted);">
+            Created {{ collection.created_at[:10] }} · {{ collection.items | length }} file(s)
+          </p>
+        </div>
+        <a class="ghost-btn" href="/lists/{{ collection.id }}/export">Download CSV</a>
+      </header>
+
+      <section class="card">
+        <h2 style="margin-top: 0; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+          Upload to this collection
+        </h2>
+        <form action="/lists/{{ collection.id }}/upload" method="post" enctype="multipart/form-data">
+          <div class="upload-drop">
+            <p>Drop files anywhere inside this card or click the button</p>
+            <label class="upload-label">
+              <input type="file" name="files" accept="image/*" multiple required />
+              Choose images
+            </label>
+            <p style="margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem;">
+              Supports JPG, PNG, GIF, WebP, TIFF, BMP
+            </p>
+          </div>
+          <div style="margin-top: 1.2rem; text-align: right;">
+            <button class="primary-btn" type="submit">Upload images</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top: 0; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+          Stored images
+        </h2>
+        {% if collection.items %}
+        <form action="/lists/{{ collection.id }}/delete-items" method="post">
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Select</th>
+                  <th>Original name</th>
+                  <th>Uploaded</th>
+                  <th>Preview</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in collection.items %}
+                <tr>
+                  <td><input type="checkbox" name="item_ids" value="{{ item.id }}" /></td>
+                  <td>{{ item.original_name }}</td>
+                  <td>{{ item.uploaded_at[:10] }}</td>
+                  <td>
+                    <a style="color: var(--accent-strong); font-weight: 600;" href="/uploads/{{ item.stored_name }}" target="_blank" rel="noopener">
+                      Open
+                    </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="actions-row">
+            <button class="danger-btn" type="submit">Delete selected files</button>
+            <a class="ghost-btn" href="/lists/{{ collection.id }}/export">Download CSV</a>
+          </div>
+        </form>
+        {% else %}
+        <div class="empty-state">No files uploaded yet for this list.</div>
+        {% endif %}
+      </section>
+
+      <section class="card" style="border-style: dashed; text-align: center;">
+        <form action="/lists/{{ collection.id }}/delete" method="post" onsubmit="return confirm('Delete this entire collection and all files?');">
+          <p style="margin-bottom: 1rem; color: var(--muted);">Need to remove this collection altogether?</p>
+          <button class="danger-btn" type="submit">Delete this collection</button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

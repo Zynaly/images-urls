@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ campaign.name }} · Campaign</title>
+    <style>
+      :root {
+        --primary: #7dd3c0;
+        --primary-strong: #4ba896;
+        --accent-purple: #d6c4f2;
+        --accent-purple-strong: #a975dc;
+        --accent-pink: #fbcfe8;
+        --accent-pink-strong: #f28cb4;
+        --bg: #f6fbf9;
+        --panel: #fef8fb;
+        --card: #ffffff;
+        --border: #dfe8e4;
+        --text: #1f2335;
+        --muted: #6c7287;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+        background: radial-gradient(circle at 15% -5%, rgba(214, 196, 242, 0.5), transparent 40%),
+          radial-gradient(circle at 85% 0%, rgba(251, 207, 232, 0.45), transparent 35%),
+          linear-gradient(160deg, #fafeff, #fef7fb 55%, #f4effc);
+        color: var(--text);
+        padding: 2.5rem 1rem 3.5rem;
+      }
+
+      .shell {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        align-items: start;
+        background: linear-gradient(120deg, rgba(125, 211, 192, 0.9), rgba(214, 196, 242, 0.9));
+        border-radius: 30px;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 20px 55px rgba(125, 211, 192, 0.25);
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+        color: #0c2b24;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: rgba(251, 207, 232, 0.45);
+        right: -60px;
+        bottom: -120px;
+        filter: blur(12px);
+      }
+
+      header > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .back-link {
+        text-decoration: none;
+        color: #083c31;
+        font-weight: 600;
+      }
+
+      header h1 {
+        margin: 0.3rem 0;
+        font-size: clamp(1.9rem, 4vw, 2.8rem);
+        letter-spacing: -0.02em;
+      }
+
+      header p {
+        margin: 0;
+        color: rgba(9, 42, 36, 0.8);
+      }
+
+      header .actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .ghost-btn,
+      .danger-btn {
+        border-radius: 14px;
+        padding: 0.7rem 1.2rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .ghost-btn {
+        background: rgba(214, 196, 242, 0.35);
+        color: var(--accent-purple-strong);
+        border-color: rgba(214, 196, 242, 0.5);
+      }
+
+      .ghost-btn:hover {
+        background: rgba(214, 196, 242, 0.5);
+      }
+
+      .danger-btn {
+        background: rgba(242, 140, 180, 0.25);
+        color: #a4244b;
+        border-color: rgba(242, 140, 180, 0.4);
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 1.9rem;
+        border: 1px solid var(--border);
+        box-shadow: 0 18px 45px rgba(31, 36, 55, 0.08);
+        margin-bottom: 2rem;
+      }
+
+      .card.accent-section {
+        background: linear-gradient(135deg, rgba(214, 196, 242, 0.18), rgba(251, 207, 232, 0.18));
+        border: 1px solid rgba(214, 196, 242, 0.4);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 18px;
+        overflow: hidden;
+      }
+
+      thead {
+        background: rgba(214, 196, 242, 0.5);
+      }
+
+      th,
+      td {
+        padding: 0.95rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(223, 232, 228, 0.7);
+      }
+
+      tbody tr:nth-child(2n) {
+        background: rgba(251, 207, 232, 0.2);
+      }
+
+      tbody tr:nth-child(2n + 1) {
+        background: rgba(125, 211, 192, 0.08);
+      }
+
+      tbody tr:hover {
+        background: rgba(125, 211, 192, 0.18);
+      }
+
+      .actions-row {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .empty-state {
+        border: 2px dashed rgba(214, 196, 242, 0.6);
+        border-radius: 20px;
+        padding: 2.5rem 1rem;
+        text-align: center;
+        color: var(--muted);
+        background: rgba(251, 207, 232, 0.3);
+      }
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary-strong);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <a class="back-link" href="/">← Back to campaigns</a>
+          <h1>{{ campaign.name }}</h1>
+          <p>Created {{ campaign.created_at[:10] }} · {{ campaign["items"] | length }} file(s)</p>
+        </div>
+        <div class="actions">
+          <a class="ghost-btn" href="/campaigns/{{ campaign.id }}/export">Download CSV</a>
+          <form action="/campaigns/{{ campaign.id }}/delete" method="post" onsubmit="return confirm('Delete this campaign and all files?');">
+            <button class="danger-btn" type="submit">Delete campaign</button>
+          </form>
+        </div>
+      </header>
+
+      <section class="card accent-section">
+        <h2 style="margin-top: 0; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-purple-strong);">
+          Stored images
+        </h2>
+        {% if campaign.items %}
+        <form action="/campaigns/{{ campaign.id }}/delete-items" method="post">
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Select</th>
+                  <th>Image name</th>
+                  <th>Uploaded</th>
+                  <th>Preview</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in campaign.items %}
+                <tr>
+                  <td><input type="checkbox" name="item_ids" value="{{ item.id }}" /></td>
+                  <td>{{ item.original_name }}</td>
+                  <td>{{ item.uploaded_at[:10] }}</td>
+                  <td>
+                    <a class="ghost-btn" href="/uploads/{{ campaign.id }}/{{ item.stored_name }}" target="_blank" rel="noopener">Open</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="actions-row">
+            <button class="danger-btn" type="submit">Delete selected files</button>
+            <a class="ghost-btn" href="/campaigns/{{ campaign.id }}/export">Download CSV</a>
+          </div>
+        </form>
+        {% else %}
+        <div class="empty-state">No files in this campaign yet.</div>
+        {% endif %}
+      </section>
+    </div>
+  </body>
+</html>
