@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image CSV Exporter</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #111c3a;
+        --card-light: #1e2a4a;
+        --accent: #38bdf8;
+        --accent-strong: #0ea5e9;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 60%),
+          linear-gradient(135deg, #020617, #0f172a 40%, #020617);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1rem;
+      }
+
+      .shell {
+        width: min(1100px, 100%);
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 2.5rem;
+        box-shadow: 0 25px 80px rgba(2, 6, 23, 0.65);
+        backdrop-filter: blur(22px);
+      }
+
+      header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        letter-spacing: -0.02em;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 1.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .card h2 {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        font-size: 1.15rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .upload-drop {
+        border: 1.5px dashed rgba(148, 163, 184, 0.5);
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+        background: var(--card-light);
+      }
+
+      .upload-drop input[type="file"] {
+        display: none;
+      }
+
+      .upload-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.4rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+        color: #001220;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .upload-label:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+      }
+
+      .primary-btn,
+      .ghost-btn,
+      .danger-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 0.85rem 1.3rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+      }
+
+      .primary-btn {
+        background: linear-gradient(130deg, #22d3ee, #0ea5e9);
+        color: #041525;
+      }
+
+      .primary-btn:hover {
+        filter: brightness(1.1);
+      }
+
+      .danger-btn {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+      }
+
+      .danger-btn:hover {
+        background: rgba(239, 68, 68, 0.25);
+      }
+
+      .ghost-btn {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+      }
+
+      .ghost-btn:hover {
+        background: rgba(56, 189, 248, 0.08);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      thead {
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      th,
+      td {
+        padding: 0.9rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+
+      tbody tr:hover {
+        background: rgba(148, 163, 184, 0.08);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .url-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .url-link:hover {
+        text-decoration: underline;
+      }
+
+      .actions {
+        margin-top: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2.5rem 1rem;
+        color: var(--muted);
+        border: 1px dashed rgba(148, 163, 184, 0.4);
+        border-radius: 16px;
+      }
+
+      @media (max-width: 640px) {
+        .shell {
+          padding: 1.8rem;
+        }
+
+        table {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <h1>Image Manifest Studio</h1>
+        <p>
+          Upload any number of images, track their hosted URLs instantly, and export a clean CSV manifest with a single click.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Upload images</h2>
+          <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="upload-drop">
+              <p>Drop your files here or</p>
+              <label class="upload-label">
+                <input type="file" name="files" multiple accept="image/*" required />
+                Choose files
+              </label>
+              <p style="margin-top: 0.6rem; color: var(--muted); font-size: 0.9rem;">
+                Supports JPG, PNG, GIF, WebP, TIFF, BMP
+              </p>
+            </div>
+            <div style="margin-top: 1.25rem; text-align: right;">
+              <button class="primary-btn" type="submit">Upload images</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Export manifest</h2>
+          <p style="margin-bottom: 1.25rem; color: var(--muted);">
+            Generate a CSV containing every image name mapped to its absolute URL.
+          </p>
+          <a class="ghost-btn" href="/export" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+            Download CSV ↧
+          </a>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 2rem;">
+        <h2>Stored images</h2>
+        {% if entries %}
+        <form action="/delete" method="post">
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 70px;">Select</th>
+                  <th>Original name</th>
+                  <th>URL</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for entry in entries %}
+                <tr>
+                  <td>
+                    <input type="checkbox" name="image_ids" value="{{ entry.id }}" />
+                  </td>
+                  <td>{{ entry.original_name }}</td>
+                  <td>
+                    <a class="url-link" href="/uploads/{{ entry.stored_name }}" target="_blank" rel="noopener">Open</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button class="danger-btn" type="submit">Delete selected</button>
+            <a class="ghost-btn" href="/export" style="text-decoration: none;">Download CSV</a>
+          </div>
+        </form>
+        {% else %}
+        <div class="empty-state">No images uploaded yet — your gallery will appear here.</div>
+        {% endif %}
+      </section>
+    </div>
+  </body>
+</html>
